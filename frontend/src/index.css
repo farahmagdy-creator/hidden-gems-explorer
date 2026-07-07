@@ -1,0 +1,233 @@
+/* ===== HIDDEN GEMS — BRAND THEME (on top of Bootstrap 5) ===== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Brand colors */
+  --forest:       #1B4332;
+  --forest-light: #2D6A4F;
+  --forest-dark:  #0D2B1F;
+  --amber:        #E9A84C;
+  --amber-light:  #F4C77A;
+  --amber-dark:   #C8851A;
+  --cream:        #F8F4EF;
+  --cream-dark:   #EDE7DE;
+  --charcoal:     #1A1A2E;
+  --muted:        #6B7280;
+  --white:        #FFFFFF;
+  --error:        #E53E3E;
+  --success:      #38A169;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', -apple-system, sans-serif;
+
+  --shadow-sm: 0 2px 8px rgba(27,67,50,0.08);
+  --shadow-md: 0 8px 24px rgba(27,67,50,0.12);
+  --shadow-lg: 0 16px 48px rgba(27,67,50,0.18);
+  --shadow-card: 0 4px 16px rgba(27,67,50,0.10);
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration: 250ms;
+
+  /* ---- Retheme Bootstrap's own CSS variables so every bootstrap
+     component (buttons, badges, forms, navbar...) follows the brand ---- */
+  --bs-body-font-family: var(--font-body);
+  --bs-body-bg: var(--cream);
+  --bs-body-color: var(--charcoal);
+  --bs-link-color: var(--forest);
+  --bs-link-hover-color: var(--forest-light);
+  --bs-border-radius: 16px;
+  --bs-border-radius-sm: 10px;
+  --bs-border-radius-lg: 24px;
+  --bs-border-radius-xl: 32px;
+  --bs-border-radius-pill: 100px;
+  --bs-primary: var(--forest);
+  --bs-primary-rgb: 27, 67, 50;
+  --bs-secondary: var(--muted);
+  --bs-success: var(--success);
+  --bs-danger: var(--error);
+  --bs-warning: var(--amber);
+  --bs-warning-rgb: 233, 168, 76;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream-dark); }
+::-webkit-scrollbar-thumb { background: var(--forest-light); border-radius: 3px; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  color: var(--charcoal);
+}
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 600; }
+h3 { font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 600; }
+h4 { font-size: 1.1rem; font-weight: 600; }
+
+p { color: var(--muted); }
+a { text-decoration: none; }
+img { max-width: 100%; }
+
+/* ===== Bootstrap component retheming ===== */
+
+/* Pill buttons, brand colors, lift-on-hover — applied on top of Bootstrap's .btn */
+.btn {
+  --bs-btn-border-radius: var(--bs-border-radius-pill);
+  --bs-btn-font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.3px;
+  transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+}
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  --bs-btn-bg: var(--forest);
+  --bs-btn-border-color: var(--forest);
+  --bs-btn-hover-bg: var(--forest-light);
+  --bs-btn-hover-border-color: var(--forest-light);
+  --bs-btn-active-bg: var(--forest-dark);
+  --bs-btn-active-border-color: var(--forest-dark);
+  --bs-btn-disabled-bg: var(--forest);
+  --bs-btn-disabled-border-color: var(--forest);
+  --bs-btn-hover-color: #fff;
+}
+.btn-primary:hover { box-shadow: var(--shadow-md); }
+
+.btn-outline-primary {
+  --bs-btn-color: var(--forest);
+  --bs-btn-border-color: var(--forest);
+  --bs-btn-hover-bg: var(--forest);
+  --bs-btn-hover-border-color: var(--forest);
+}
+
+.btn-warning {
+  --bs-btn-bg: var(--amber);
+  --bs-btn-border-color: var(--amber);
+  --bs-btn-color: var(--charcoal);
+  --bs-btn-hover-bg: var(--amber-dark);
+  --bs-btn-hover-border-color: var(--amber-dark);
+  --bs-btn-hover-color: #fff;
+  font-weight: 600;
+}
+.btn-warning:hover { box-shadow: var(--shadow-md); }
+
+.btn-ghost {
+  --bs-btn-color: var(--muted);
+  --bs-btn-hover-color: var(--forest);
+  --bs-btn-hover-bg: var(--cream-dark);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-border-color: transparent;
+  background: transparent;
+  border-radius: 100px;
+  font-size: 0.85rem;
+}
+.btn-ghost:hover { transform: none; }
+
+/* Badges / tags */
+.badge.bg-tag {
+  background: var(--cream-dark) !important;
+  color: var(--forest) !important;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+.badge.bg-tag-amber {
+  background: rgba(233,168,76,0.18) !important;
+  color: var(--amber-dark) !important;
+}
+
+/* Forms */
+.form-control, .form-select {
+  border: 1.5px solid var(--cream-dark);
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  color: var(--charcoal);
+}
+/* .form-select renders its own dropdown-arrow icon on the right (via
+   Bootstrap's background-image). Keep extra right padding here so the
+   arrow never sits on top of the selected text, no matter what other
+   padding gets applied to it. */
+.form-select {
+  padding-right: 2.5rem;
+  background-position: right 0.85rem center;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--forest);
+  box-shadow: 0 0 0 3px rgba(27,67,50,0.08);
+}
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  letter-spacing: 0.3px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+.form-group .form-label { margin-bottom: 0; }
+.is-invalid, .form-control.is-invalid { border-color: var(--error); }
+
+/* Spinner */
+.spinner-border.text-brand { color: var(--forest); }
+
+/* Stars rating */
+.stars { color: var(--amber); letter-spacing: 2px; }
+
+/* Page / section wrappers (still custom — not a Bootstrap concept) */
+.page { min-height: 100vh; padding-top: 72px; }
+.section { padding: 64px 0; }
+
+/* Divider */
+.divider {
+  width: 48px;
+  height: 3px;
+  background: var(--amber);
+  border-radius: 2px;
+  margin: 16px 0 24px;
+}
+
+/* Shared status / role pills (used in Profile + Admin tables) */
+.status-pill, .role-pill {
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.status-pill.approved { background: rgba(56,161,105,0.12); color: var(--success); }
+.status-pill.waiting { background: rgba(233,168,76,0.15); color: var(--amber-dark); }
+.role-pill.admin { background: rgba(27,67,50,0.1); color: var(--forest); }
+.role-pill.user { background: var(--cream-dark); color: var(--muted); }
+
+
+.empty-state .empty-icon { font-size: 3rem; color: var(--cream-dark); margin-bottom: 16px; }
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp 0.5s var(--ease) forwards; }
+
+@media (max-width: 768px) {
+  .section { padding: 40px 0; }
+}

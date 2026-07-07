@@ -1,0 +1,107 @@
+.login-page { padding-top: 0 !important; min-height: 100vh; }
+
+.login-container { width: 100%; min-height: 100vh; }
+
+/* ── Left panel ── */
+.login-left {
+  background: linear-gradient(145deg, var(--forest-dark) 0%, var(--forest) 100%);
+  padding: 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-left::before {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  background: rgba(233,168,76,0.12);
+  border-radius: 50%;
+  top: -100px; right: -100px;
+  pointer-events: none;
+}
+.login-left::after {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  background: rgba(233,168,76,0.08);
+  border-radius: 50%;
+  bottom: -80px; left: 10%;
+  pointer-events: none;
+}
+
+.login-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 48px; position: relative; }
+.login-gem { color: var(--amber); font-size: 1.2rem; }
+.login-brand-name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--white); letter-spacing: -0.3px; }
+.login-brand-name em { font-style: italic; color: var(--amber-light); }
+
+.login-tagline { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--white); line-height: 1.2; margin-bottom: 20px; position: relative; }
+.login-tagline em { font-style: italic; color: var(--amber-light); }
+
+.login-desc { font-size: 0.92rem; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 36px; max-width: 380px; position: relative; }
+
+.login-perks { display: flex; flex-direction: column; gap: 10px; position: relative; }
+.perk { font-size: 0.88rem; color: rgba(255,255,255,0.75); display: flex; align-items: center; gap: 8px; }
+.perk svg { color: var(--amber); }
+
+/* ── Right panel ── */
+.login-right { background: var(--cream); display: flex; align-items: center; justify-content: center; padding: 40px; }
+
+.login-form-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--white);
+  border-radius: var(--bs-border-radius-xl);
+  padding: 36px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--cream-dark);
+}
+
+.login-toggle { display: flex; background: var(--cream); border-radius: 100px; padding: 4px; margin-bottom: 28px; gap: 4px; }
+
+.toggle-btn {
+  flex: 1;
+  padding: 9px 16px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 250ms ease;
+  font-family: var(--font-body);
+}
+.toggle-btn.active { background: var(--white); color: var(--forest); font-weight: 600; box-shadow: var(--shadow-sm); }
+
+.form-card-title { font-family: var(--font-display); font-size: 1.4rem; color: var(--charcoal); margin-bottom: 24px; font-weight: 700; }
+
+.auth-server-error {
+  background: rgba(229,62,62,0.08);
+  border-left: 3px solid var(--error);
+  color: var(--error);
+  padding: 10px 14px;
+  border-radius: 0 var(--bs-border-radius-sm) var(--bs-border-radius-sm) 0;
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+}
+
+.auth-form { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
+.auth-submit { width: 100%; padding: 13px; font-size: 0.95rem; }
+.auth-submit:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.auth-note { text-align: center; font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+.auth-switch-btn { background: none; border: none; color: var(--forest); font-weight: 600; cursor: pointer; font-size: 0.82rem; text-decoration: underline; }
+
+.auth-skip { text-align: center; font-size: 0.8rem; padding-top: 12px; border-top: 1px solid var(--cream-dark); }
+.auth-skip a { color: var(--muted); transition: color 200ms ease; }
+.auth-skip a:hover { color: var(--forest); }
+
+.field-error { font-size: 0.78rem; color: var(--error); margin-top: 4px; display: block; }
+
+@media (max-width: 768px) {
+  .login-left { padding: 80px 32px 48px; min-height: 40vh; }
+  .login-right { padding: 32px 20px; align-items: flex-start; }
+}
